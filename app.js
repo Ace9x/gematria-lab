@@ -69,7 +69,7 @@ function renderCalc() {
   const p = $('#phrase').value || $('#phrase').placeholder, find = +$('#findnum').value || null;
   const vals = Gem.allValues(p);
   $('#cipherGrid').innerHTML = C.map(c => `<div class="cv ${vals[c.id] === find ? 'hit' : ''} ${selCipher === c.id ? 'sel' : ''}" data-c="${c.id}" role="button" tabindex="0" aria-label="${esc(c.name)} ${vals[c.id]}. Show letters">
-    ${vals[c.id] === find ? '<span class="tag">MATCH</span>' : ''}<span class="n" style="color:${vals[c.id] === find ? '' : c.color}">${vals[c.id]}</span><span class="t">${cipherDot(c)}${esc(c.name)}</span>
+    ${vals[c.id] === find ? '<span class="tag">Match</span>' : ''}<span class="n" style="color:${vals[c.id] === find ? '' : c.color}">${vals[c.id]}</span><span class="t">${cipherDot(c)}${esc(c.name)}</span>
     <button class="info" data-info="${c.id}" aria-label="What is ${esc(c.name)}?"><svg><use href="#i-info"/></svg></button></div>`).join('');
   $$('#cipherGrid .cv').forEach(el => { const go = () => { selCipher = el.dataset.c; renderCalc(); $('#breakdown').scrollIntoView({ behavior: 'smooth', block: 'nearest' }); }; el.onclick = go; el.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); } }; });
   $$('#cipherGrid .info').forEach(b => b.onclick = e => { e.stopPropagation(); cipherInfo(b.dataset.info); });
